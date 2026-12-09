@@ -1,0 +1,16 @@
+name: runner-test
+on:
+  workflow_dispatch:
+jobs:
+  ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "ubuntu works"
+  windows:
+    runs-on: windows-latest
+    steps:
+      - run: echo "windows works"
+  macos:
+    runs-on: macos-latest
+    steps:
+      - run: echo "macos works"
